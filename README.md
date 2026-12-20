@@ -76,3 +76,6 @@ tests/Feature/                tes halaman dan aturan bisnis
 ```
 
 Semua nama orang, email, dan kejadian di data contoh adalah fiktif.
+Praktikum 1 DevSecOps - dikerjakan oleh G Deandro Sekundratmo.
+
+Catatan praktikum: PR kedua untuk latihan review.
