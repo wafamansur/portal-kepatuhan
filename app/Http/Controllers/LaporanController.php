@@ -17,15 +17,17 @@ class LaporanController extends Controller
     {
         $cari = $request->query('cari', '');
 
+        // PERBAIKAN: Menggunakan parameter binding (?) untuk mencegah SQL Injection
+        // Variabel $cari dikirim sebagai array di argumen kedua DB::select()
         $baris = DB::select("
             SELECT t.id, t.judul, t.deskripsi, t.tingkat, t.status, t.tenggat,
                    a.nama AS aset, u.name AS penanggung_jawab
             FROM temuan t
             LEFT JOIN aset a ON a.id = t.aset_id
             LEFT JOIN users u ON u.id = t.penanggung_jawab_id
-            WHERE t.judul LIKE '%{$cari}%'
+            WHERE t.judul LIKE ?
             ORDER BY t.tenggat
-        ");
+        ", ["%{$cari}%"]);
 
         $baris = collect($baris)->map(function ($b) {
             $b->tingkat = TingkatRisiko::from($b->tingkat);
@@ -36,7 +38,7 @@ class LaporanController extends Controller
 
         return view('laporan.temuan', [
             'baris' => $baris,
-            'cari' => $cari,
+            'cari'  => $cari,
             'dicetak' => now(),
         ]);
     }
