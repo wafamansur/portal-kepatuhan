@@ -1,0 +1,6 @@
+# Dirotasi 27-12-2026 oleh Eli9051: Token WA Gateway lama di services.php dicabut
+d290657759d49eaf24e2a6d929d8ddcb02533c8a:config/services.php:generic-api-key:34
+# Dirotasi 27-12-2026 oleh Eli9051: MAIL_PASSWORD staging dirotasi
+41b69fe6dbeddbb4617321fb58641943cb37b9f2:.env.staging:generic-api-key:28
+# Dirotasi 27-12-2026 oleh Eli9051: WA_GATEWAY_TOKEN staging dirotasi
+41b69fe6dbeddbb4617321fb58641943cb37b9f2:.env.staging:generic-api-key:31

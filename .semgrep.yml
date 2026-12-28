@@ -1,0 +1,32 @@
+rules:
+  - id: laravel-sql-mentah-interpolasi
+    languages: [php]
+    severity: ERROR
+    message: >
+      SQL Injection: Jangan gabungkan variabel user langsung ke query.
+      Gunakan parameter binding (?) untuk mencegah injeksi.
+    patterns:
+      - pattern-either:
+          - pattern: DB::select($Q, ...)
+          - pattern: DB::statement($Q, ...)
+          - pattern: DB::insert($Q, ...)
+          - pattern: DB::update($Q, ...)
+          - pattern: DB::delete($Q, ...)
+      - metavariable-pattern:
+          metavariable: $Q
+          patterns:
+            - pattern-regex: '\{\$|\.\s*\$\w|\$\w[^"]*\s*\.'
+
+  - id: blade-output-mentah-tanpa-escape
+    languages: [php]
+    severity: ERROR
+    message: >
+      Stored XSS: Output Blade mentah ({!! !!}) tanpa escape berbahaya.
+      Bungkus variabel dengan fungsi e() untuk mencegah eksekusi script jahat.
+    paths:
+      include:
+        - "*.blade.php"
+    patterns:
+      - pattern-either:
+          - pattern-regex: '\{!!\s*\$'
+          - pattern-regex: '\{!!\s*nl2br\(\s*\$'
