@@ -1,0 +1,32 @@
+rules:
+  - id: laravel-sql-mentah-interpolasi
+    languages: [php]
+    severity: ERROR
+    message: >-
+      Hindari interpolasi variabel langsung pada query SQL.
+      Gunakan parameter binding dengan tanda tanya (?).
+    patterns:
+      - pattern-either:
+          - pattern: DB::select($Q, ...)
+          - pattern: DB::statement($Q, ...)
+          - pattern: DB::insert($Q, ...)
+          - pattern: DB::update($Q, ...)
+          - pattern: DB::delete($Q, ...)
+      - metavariable-pattern:
+          metavariable: $Q
+          patterns:
+            - pattern-regex: '\{\$|\. \$[A-Za-z_][A-Za-z0-9_]|\$[A-Za-z_][A-Za-z0-9_][^"]\s*\.'
+
+  - id: blade-output-mentah-tanpa-escape
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Output Blade harus di-escape untuk mencegah Stored XSS.
+      Gunakan {{ $variabel }} atau e() untuk output yang sesuai.
+    paths:
+      include:
+        - '*.blade.php'
+    patterns:
+      - pattern-either:
+          - pattern-regex: '\{!!\s*\$'
+          - pattern-regex: '\{!!\s*nl2br\(\s*\$'
