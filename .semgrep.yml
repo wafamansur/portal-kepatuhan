@@ -1,0 +1,32 @@
+rules:
+  - id: laravel-sql-mentah-interpolasi
+    languages: [php]
+    severity: ERROR
+    message: >
+      Query SQL mentah menggabungkan variabel ke string. Pakai parameter
+      binding (tanda ?), query builder, atau Eloquent.
+    patterns:
+      - pattern-either:
+          - pattern: DB::select($Q, ...)
+          - pattern: DB::statement($Q, ...)
+          - pattern: DB::insert($Q, ...)
+          - pattern: DB::update($Q, ...)
+          - pattern: DB::delete($Q, ...)
+      - metavariable-pattern:
+          metavariable: $Q
+          patterns:
+            - pattern-regex: '\{\$|\.\s*\$\w|\$\w[^"]*\s*\.'
+
+  - id: blade-output-mentah-tanpa-escape
+    languages: [generic]
+    severity: ERROR
+    message: >
+      Output Blade {!! !!} tidak di-escape (risiko XSS). Bungkus dengan e()
+      atau pakai {{ }}.
+    paths:
+      include:
+        - '*.blade.php'
+    patterns:
+      - pattern-either:
+          - pattern-regex: '\{!!\s*\$'
+          - pattern-regex: '\{!!\s*nl2br\(\s*\$'
